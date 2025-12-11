@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>צור קשר - שירות לקוחות</title>
+    <style>
+        :root {
+            --primary-color: #007bff; /* צבע כחול למותג */
+            --light-bg: #f8f9fa; /* רקע בהיר */
+            --font-color: #333;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--light-bg);
+            color: var(--font-color);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #1e3a5f;
+        }
+
+        .self-service-section {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .faq-links a {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px 15px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* עיצוב הטופס */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* חשוב לשמור על רוחב מלא */
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+
+        .submit-button:hover {
+            background-color: #0056b3;
+        }
+        
+        /* סימון שדה חובה */
+        .required::after {
+            content: '*';
+            color: red;
+            margin-right: 3px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📞 איך נוכל לעזור לך היום?</h1>
+    
+    <div class="self-service-section">
+        <h2>🔍 מצא תשובה באופן מיידי</h2>
+        <p>בדוק את השאלות הנפוצות שלנו לפני שליחת פנייה:</p>
+        <div class="faq-links">
+            <a href="#link-shipping">📦 סטטוס הזמנה ומשלוח</a>
+            <a href="#link-billing">💳 חשבונות וחיובים</a>
+            <a href="#link-tech">🛠️ תמיכה טכנית</a>
+        </div>
+    </div>
+
+    <h2>📝 שלח לנו פנייה</h2>
+    <form action="/submit-contact" method="POST">
+        
+        <div class="form-group">
+            <label for="subject" class="required">נושא הפנייה:</label>
+            <select id="subject" name="subject" required>
+                <option value="" disabled selected>--- בחר נושא רלוונטי ---</option>
+                <option value="shipping">שאלות בנוגע למשלוח או מעקב</option>
+                <option value="billing">בעיה בחיוב / החזר כספי</option>
+                <option value="technical">תקלה טכנית / דיווח על באג</option>
+                <option value="general">שאלה כללית או אחר</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="fullname" class="required">שם מלא:</label>
+            <input type="text" id="fullname" name="fullname" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email" class="required">כתובת אימייל:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="orderid">מספר הזמנה (אם רלוונטי):</label>
+            <input type="text" id="orderid" name="orderid">
+        </div>
+
+        <div class="form-group">
+            <label for="message" class="required">תוכן הפנייה (פרט ככל האפשר):</label>
+            <textarea id="message" name="message" required></textarea>
+        </div>
+
+        <button type="submit" class="submit-button">שלח פנייה (מענה תוך 48 שעות)</button>
+
+    </form>
+
+    <p style="text-align: center; margin-top: 20px; font-size: 0.9em;">* שדות המסומנים בכוכבית הם שדות חובה.</p>
+</div>
+
+</body>
+</html>
